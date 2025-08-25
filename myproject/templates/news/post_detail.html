@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="post">
+        <h1>{{ post.title }}</h1>
+        <p><strong>Author:</strong> {{ post.author.username }}</p>
+        <p><strong>Published:</strong> {{ post.created_at }}</p>
+        {% if post.group %}
+            <p><strong>Group:</strong> {{ post.group.name }}</p>
+        {% endif %}
+        <p>{{ post.content }}</p>
+    </div>
+    <a href="{% url 'post_list' %}">Back to all posts</a>
+{% endblock %}

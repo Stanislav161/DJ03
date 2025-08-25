@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}News Site{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .post { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; }
+        .navbar { background-color: #f8f9fa; padding: 10px; margin-bottom: 20px; }
+        .navbar a { margin-right: 15px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'news:post_list' %}">Главная</a>
+        <a href="{% url 'news:add_post' %}">Добавить пост</a>
+        {% if user.is_authenticated %}
+            <span>Hello, {{ user.username }}!</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
